@@ -34,6 +34,9 @@ export default defineComponent({
       const baseUrl = projectInfo.baseUrl || projectList.baseUrl;
       const projectResponse = await fetch(`${baseUrl}${projectInfo.id}/data.json`);
       const projectData = await projectResponse.json();
+      // The slug from projectList.json is the canonical id used for routing;
+      // data.json's own "id" field is descriptive only and must not be used for links.
+      projectData.id = projectInfo.id;
       // Apply the base URL
       projectData.baseUrl = `${baseUrl}${projectInfo.id}/`;
       // Apply any override values

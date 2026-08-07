@@ -4,6 +4,7 @@ import { createRouter as _createRouter, createWebHashHistory } from 'vue-router'
 const LandingView = () => import('../views/Landing.vue')
 const GameView = () => import('../views/GameProjects.vue')
 const OtherView = () => import('../views/OtherProjects.vue')
+const ProjectDetailView = () => import('../views/ProjectDetail.vue')
 const ContactView = () => import('../views/Contact.vue')
 const PrivacyPolicyView = () => import('../views/PrivacyPolicy.vue')
 const E404View = () => import('../views/404.vue')
@@ -25,7 +26,7 @@ export function createRouter(){
       {
         path: '/game-projects/:projectId',
         name: 'Game Project Detail',
-        component: GameView
+        component: ProjectDetailView
       },
       {
         path: '/other-projects',
@@ -35,7 +36,7 @@ export function createRouter(){
       {
         path: '/other-projects/:projectId',
         name: 'Other Project Detail',
-        component: OtherView
+        component: ProjectDetailView
       },
       {
         path: '/contact',
@@ -50,7 +51,7 @@ export function createRouter(){
       {
         path: '/:projectId',
         name: 'Game Project Detail (Root)',
-        component: GameView
+        component: ProjectDetailView
       },
       {
         path: '/:pathMatch(.*)',

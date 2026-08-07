@@ -2,6 +2,14 @@
   "baseUrl": "https://savaliyamanish.github.io/ProjectHub/",
   "gameProjects": [
     {
+      "id": "46_TileSorting",
+      "override": {}
+    },
+    {
+      "id": "47_CatSudoku",
+      "override": {}
+    },
+    {
       "id": "42_arrowEscape",
       "override": {}
     },

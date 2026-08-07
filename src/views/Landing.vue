@@ -1,35 +1,65 @@
 <template>
   <div class="landing">
-    <!-- Top hero removed (per request) -->
+    <section class="hero-band">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="kicker">Independent game studio · est. 2016</div>
+          <h1 class="headline">We build games players<br class="br-desktop" /> love to come back to.</h1>
+          <p class="subhead">
+            High-quality games and production-ready Unity templates for mobile and web —
+            clean architecture, smooth UX, and reliable performance.
+          </p>
+          <div class="hero-actions">
+            <router-link class="btn primary" to="/game-projects">View our games</router-link>
+            <router-link class="btn outline" to="/contact">Get in touch</router-link>
+          </div>
+        </div>
 
-    <section class="section about">
-      <div class="section-head">
-        <h3>Polished games. Powerful templates.</h3>
+        <div class="hero-visual" v-if="featuredProjects.length > 0">
+          <div class="bento">
+            <img
+              v-for="(project, i) in featuredProjects"
+              :key="project.id"
+              :class="`bento-${i}`"
+              :src="project.iconSrc"
+              :alt="project.name"
+              loading="lazy"
+            />
+          </div>
+        </div>
       </div>
-      <div class="about-card">
-        <p>
-          The Vayuputra is a game studio creating high-quality games and production-ready Unity templates for mobile and web. We focus on clean architecture, smooth user experience, and reliable performance, helping both players enjoy polished gameplay and developers build faster with easy-to-use, well-structured solutions.
-        </p>        
-    </div>
+    </section>
+
+    <section class="stats-wrap">
+      <div class="stats-strip">
+        <div class="stat" v-for="stat in stats" :key="stat.label">
+          <div class="num">{{ stat.value }}</div>
+          <div class="label">{{ stat.label }}</div>
+        </div>
+      </div>
     </section>
 
     <section class="section works">
-      <div class="section-head with-link">
-        <h2>Featured Portfolio</h2>
-        <router-link class="view-all" to="/game-projects">View all games</router-link>
+      <div class="section-head">
+        <div class="eyebrow">Discover our games</div>
+        <div class="with-link">
+          <h2>Uncover unique gaming adventures</h2>
+          <router-link class="view-all" to="/game-projects">View all games →</router-link>
+        </div>
       </div>
 
-      <div class="portfolio-grid" v-if="featuredProjects.length > 0">
+      <div class="portfolio-grid" v-if="portfolioProjects.length > 0">
         <router-link
-          v-for="project in featuredProjects"
+          v-for="project in portfolioProjects"
           :key="project.id"
           class="portfolio-card"
           :to="`/game-projects/${project.id}`"
         >
-          <img class="portfolio-image" :src="project.iconSrc" :alt="project.name" loading="lazy" />
-          <div class="portfolio-overlay">
-            <div class="work-name">{{ project.name }}</div>
+          <div class="portfolio-icon">
+            <img :src="project.iconSrc" :alt="project.name" loading="lazy" />
           </div>
+          <div class="portfolio-tag">Game</div>
+          <div class="work-name">{{ project.name }}</div>
         </router-link>
       </div>
 
@@ -37,17 +67,27 @@
         Loading featured projects...
       </div>
     </section>
+
+    <section class="section values">
+      <div class="value-grid">
+        <div class="value-card" v-for="value in values" :key="value.title">
+          <div class="value-icon" v-html="value.icon"></div>
+          <h3>{{ value.title }}</h3>
+          <p>{{ value.text }}</p>
+        </div>
+      </div>
+    </section>
+
     <section class="section cta">
       <div class="cta-card">
-        <div class="section-head">
-          <h2>Let’s create your next hit game.</h2>
-        </div>
+        <h2>Let's create your next hit game.</h2>
         <p>
-          Looking for a team to build, polish, or optimize your game? Reach out and we can discuss scope, timeline, and execution.
+          Looking for a team to build, polish, or optimize your game? Reach out and we can discuss
+          scope, timeline, and execution.
         </p>
         <div class="cta-actions">
-          <a class="btn primary" href="mailto:vayuputra.developer@gmail.com">vayuputra.developer@gmail.com</a>
-          <router-link class="btn outline" to="/contact">Contact Page</router-link>
+          <a class="btn light" href="mailto:vayuputra.developer@gmail.com">vayuputra.developer@gmail.com</a>
+          <router-link class="btn outline-light" to="/contact">Contact page</router-link>
         </div>
       </div>
     </section>
@@ -68,7 +108,31 @@ export default defineComponent({
   name: 'LandingView',
   data() {
     return {
-      featuredProjects: [] as FeaturedProject[]
+      featuredProjects: [] as FeaturedProject[],
+      portfolioProjects: [] as FeaturedProject[],
+      stats: [
+        { value: '10+', label: 'Years shipping games' },
+        { value: '13+', label: 'Titles released' },
+        { value: '3', label: 'Platforms supported' },
+        { value: '100%', label: 'Built in Unity' }
+      ],
+      values: [
+        {
+          title: 'Clean architecture',
+          text: 'Well-structured, maintainable code that scales with your project instead of fighting it.',
+          icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>'
+        },
+        {
+          title: 'Smooth UX',
+          text: 'Every interaction is tuned for feel — responsive controls, fluid animation, no jank.',
+          icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>'
+        },
+        {
+          title: 'Reliable performance',
+          text: 'Optimized for low-end devices and long play sessions without battery or memory issues.',
+          icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>'
+        }
+      ]
     };
   },
   async created() {
@@ -77,7 +141,9 @@ export default defineComponent({
       const projectList = await response.json();
       const gameProjects = Array.isArray(projectList.gameProjects) ? projectList.gameProjects : [];
 
-      const selected = gameProjects.slice(0, 3);
+      // Fetch extra candidates since some icons are videos (unusable as static
+      // thumbnails here) and get filtered out below.
+      const selected = gameProjects.slice(0, 8);
       const resolved = await Promise.all(
         selected.map(async (projectInfo: { id: string; baseUrl?: string }) => {
           const baseUrl = projectInfo.baseUrl || projectList.baseUrl;
@@ -85,8 +151,9 @@ export default defineComponent({
             const projectResponse = await fetch(`${baseUrl}${projectInfo.id}/data.json`);
             if (!projectResponse.ok) return null;
             const projectData = await projectResponse.json();
+            if ((projectData.iconUrl || '').toLowerCase().endsWith('.mp4')) return null;
             return {
-              id: projectData.id || projectInfo.id,
+              id: projectInfo.id,
               name: projectData.name || projectInfo.id,
               iconSrc: this.resolveImage(baseUrl, projectInfo.id, projectData.iconUrl),
               shortDescription: projectData.shortDescription
@@ -97,7 +164,9 @@ export default defineComponent({
         })
       );
 
-      this.featuredProjects = resolved.filter(Boolean) as FeaturedProject[];
+      const all = resolved.filter(Boolean) as FeaturedProject[];
+      this.featuredProjects = all.slice(0, 5);
+      this.portfolioProjects = all.slice(0, 3);
     } catch {
       // Keep page usable even if remote data fails.
     }
@@ -119,84 +188,57 @@ export default defineComponent({
 @import '../css/variables.less';
 
 .landing {
-  max-width: 1240px;
-  margin: 0 auto 60px auto;
+  margin-bottom: 60px;
 }
 
-.hero {
+/* ---------- Hero band (full-bleed) ---------- */
+
+.hero-band {
+  width: 100vw;
   position: relative;
-  overflow: hidden;
-  margin: 18px 0 30px 0;
-  border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  min-height: 520px;
-}
-
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  background-image: url('/img/1709191437917.png');
-  background-size: cover;
-  background-position: center;
-  filter: saturate(105%) contrast(110%);
-  transform: scale(1.04);
-}
-
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(115deg, rgba(4, 10, 24, 0.88) 35%, rgba(6, 24, 46, 0.64) 60%, rgba(6, 24, 46, 0.82) 100%);
-}
-
-.scanlines {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.1;
-  background: repeating-linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0.15),
-    rgba(255, 255, 255, 0.15) 1px,
-    transparent 2px,
-    transparent 5px
-  );
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  background: @accent;
+  color: #ffffff;
 }
 
 .hero-inner {
-  position: relative;
-  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 56px 40px;
   display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 22px;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 40px;
   align-items: center;
-  min-height: 520px;
-  padding: 34px;
 }
 
 .kicker {
   text-transform: uppercase;
-  letter-spacing: 0.13em;
-  font-size: 0.86em;
+  letter-spacing: 0.14em;
+  font-size: 0.8em;
   font-weight: 700;
-  opacity: 0.82;
+  opacity: 0.85;
 }
 
 .headline {
-  margin: 14px 0;
-  font-size: 3.35em;
-  line-height: 1;
+  margin: 16px 0 18px 0;
+  font-size: 2.5em;
+  line-height: 1.15;
   font-weight: 900;
-  max-width: 760px;
+  color: #ffffff;
 }
 
 .subhead {
-  max-width: 680px;
-  opacity: 0.88;
-  font-size: 1.07em;
+  max-width: 480px;
+  font-size: 1.06em;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.86);
 }
 
-.hero-cta {
-  margin-top: 24px;
+.hero-actions {
+  margin-top: 28px;
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
@@ -206,142 +248,151 @@ export default defineComponent({
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 10px 18px;
+  padding: 12px 20px;
   border-radius: 10px;
   text-decoration: none;
   border: 1px solid transparent;
   font-weight: 700;
+  font-size: 0.94em;
   opacity: 1;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .btn.primary {
-  background: linear-gradient(135deg, #5665ff, #00bcd4);
-  color: #fff;
-  box-shadow: 0 8px 32px rgba(86, 101, 255, 0.28);
+  background: #ffffff;
+  color: @accent;
+}
+
+.btn.primary:hover {
+  transform: translateY(-2px);
+  background: #f0eeff;
 }
 
 .btn.outline {
-  color: @textColor;
-  border-color: rgba(255, 255, 255, 0.3);
-  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.4);
+  background: transparent;
 }
 
-.btn:hover {
+.btn.outline:hover {
   transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.7);
 }
 
-.hero-right {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
+.btn.light {
+  background: #ffffff;
+  color: @accentDark;
+}
+
+.btn.light:hover {
+  transform: translateY(-2px);
+  background: #f0eeff;
+}
+
+.btn.outline-light {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.45);
+  background: transparent;
+}
+
+.btn.outline-light:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.75);
+}
+
+.hero-visual {
+  position: relative;
+}
+
+.bento {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
   gap: 10px;
+  aspect-ratio: 1 / 1;
 }
 
-.brand-card {
-  position: relative;
-  width: 100%;
-  max-width: 330px;
-  aspect-ratio: 1/1;
-  border-radius: 20px;
-  background: rgba(8, 18, 36, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  overflow: hidden;
-}
-
-.hero-logo {
-  position: relative;
-  z-index: 2;
+.bento img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  padding: 18px;
+  min-width: 0;
+  min-height: 0;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
 }
 
-.brand-glow {
-  position: absolute;
-  inset: -30%;
-  background: radial-gradient(circle, rgba(0, 188, 212, 0.28), rgba(86, 101, 255, 0.14), transparent 60%);
-  filter: blur(10px);
-}
+.bento-0 { grid-column: 1 / span 2; grid-row: 1 / span 2; }
+.bento-1 { grid-column: 3 / span 2; grid-row: 1 / span 1; }
+.bento-2 { grid-column: 3 / span 2; grid-row: 2 / span 1; }
+.bento-3 { grid-column: 1 / span 2; grid-row: 3 / span 2; }
+.bento-4 { grid-column: 3 / span 2; grid-row: 3 / span 2; }
 
-.hero-note {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.92em;
-  opacity: 0.84;
-}
+/* ---------- Stats ---------- */
 
-.dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 999px;
-  background: #00bcd4;
-  box-shadow: 0 0 14px rgba(0, 188, 212, 0.4);
+.stats-wrap {
+  max-width: 1200px;
+  margin: -28px auto 0 auto;
+  padding: 0 40px;
+  position: relative;
+  z-index: 2;
 }
 
 .stats-strip {
-  margin-top: 10px;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  gap: 1px;
+  background: @borderColor;
+  border: 1px solid @borderColor;
+  border-radius: @radius;
+  overflow: hidden;
 }
 
 .stat {
-  border-radius: 14px;
-  padding: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.015));
+  background: @cardBgColor;
+  padding: 20px 16px;
+  text-align: center;
 }
 
 .num {
-  font-size: 1.5em;
+  font-size: 1.7em;
   font-weight: 900;
+  color: @accent;
 }
 
 .label {
-  opacity: 0.78;
-  margin-top: 3px;
-  font-size: 0.92em;
+  color: @mutedTextColor;
+  margin-top: 4px;
+  font-size: 0.85em;
 }
 
+/* ---------- Sections ---------- */
+
 .section {
-  margin-top: 34px;
+  max-width: 1200px;
+  margin: 64px auto 0 auto;
+  padding: 0 40px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid @borderColor;
+  background: @cardBgColor;
+  font-size: 0.82em;
+  font-weight: 700;
+  color: @accent;
+  margin-bottom: 16px;
 }
 
 .section-head h2 {
-  margin: 0 0 12px 0;
+  margin: 0 0 16px 0;
   font-size: 1.8em;
-}
-
-.about-card {
-  border-radius: 16px;
-  padding: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.02);
-}
-
-.about-card p {
-  margin: 0 0 12px 0;
-  opacity: 0.9;
-}
-
-.about-card p:last-child {
-  margin-bottom: 0;
-}
-
-.about-list {
-  margin-top: 14px;
-}
-
-.point {
-  padding: 10px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.point:last-child {
-  border-bottom: 0;
+  color: @textColor;
 }
 
 .with-link {
@@ -352,157 +403,193 @@ export default defineComponent({
 }
 
 .view-all {
-  text-decoration: underline;
+  font-size: 0.92em;
+  font-weight: 600;
+  color: @accent;
+  opacity: 1;
+  white-space: nowrap;
 }
+
+/* ---------- Portfolio (icon cards) ---------- */
 
 .portfolio-grid {
   margin-top: 6px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  gap: 20px;
 }
 
 .portfolio-card {
-  position: relative;
-  border-radius: 16px;
-  overflow: hidden;
-  text-decoration: none;
-  min-height: 250px;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.portfolio-image {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  min-height: 250px;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.3s ease;
-  opacity: 1;
-  filter: brightness(1) saturate(112%) contrast(108%);
-}
-
-.portfolio-overlay {
-  position: absolute;
-  inset: 0;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 14px;
-  z-index: 2;
-  background: linear-gradient(180deg, rgba(12, 63, 173, 0), rgba(7, 17, 38, 0.22));
-  z-index: 2;
+  align-items: flex-start;
+  border-radius: @radius;
+  overflow: hidden;
+  text-decoration: none;
+  background: @cardBgColor;
+  border: 1px solid @borderColor;
+  opacity: 1;
+  padding: 18px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.portfolio-card:hover .portfolio-image {
-  transform: scale(1.05);
+.portfolio-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(23, 20, 31, 0.1);
+}
+
+.portfolio-icon {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  overflow: hidden;
+  background: @accentSoft;
+  margin-bottom: 14px;
+}
+
+.portfolio-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.portfolio-tag {
+  display: inline-flex;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: @accentSoft;
+  color: @accent;
+  font-size: 0.78em;
+  font-weight: 700;
+  margin-bottom: 10px;
 }
 
 .work-name {
   font-weight: 800;
-  font-size: 1.1em;
+  font-size: 1.05em;
   color: @textColor;
-  text-shadow: 0 0 18px rgba(0, 0, 0, 0.65);
-  display: inline-block;
-  padding: 8px 12px;
-  border-radius: 999px;
-  background: rgba(7, 17, 38, 0.28);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(8px);
 }
 
 .works-empty {
   padding: 16px;
-  opacity: 0.75;
+  color: @mutedTextColor;
 }
 
-.value-strip {
+/* ---------- Values ---------- */
+
+.value-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: 16px;
 }
 
 .value-card {
-  border-radius: 14px;
-  padding: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.02);
+  border-radius: @radius;
+  padding: 22px;
+  border: 1px solid @borderColor;
+  background: @cardBgColor;
+}
+
+.value-icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: @accentSoft;
+  color: @accent;
+  margin-bottom: 14px;
 }
 
 .value-card h3 {
   margin: 0 0 8px 0;
+  font-size: 1.1em;
+  color: @textColor;
 }
 
 .value-card p {
   margin: 0;
-  opacity: 0.82;
 }
 
+/* ---------- CTA ---------- */
+
 .cta-card {
-  border-radius: 18px;
-  padding: 22px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: linear-gradient(145deg, rgba(86, 101, 255, 0.17), rgba(0, 188, 212, 0.08));
+  position: relative;
+  border-radius: 20px;
+  padding: 40px;
+  background: @accent;
+  overflow: hidden;
+}
+
+.cta-card h2 {
+  position: relative;
+  margin: 0 0 12px 0;
+  font-size: 1.7em;
+  color: #ffffff;
 }
 
 .cta-card p {
-  max-width: 760px;
-  opacity: 0.9;
+  position: relative;
+  max-width: 640px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.86);
 }
 
 .cta-actions {
-  margin-top: 14px;
+  position: relative;
+  margin-top: 22px;
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
 }
 
+/* ---------- Responsive ---------- */
+
 @media only screen and (max-width: 980px) {
   .hero-inner {
     grid-template-columns: 1fr;
-    min-height: unset;
+    padding: 40px 24px;
   }
 
-  .hero-right {
-    align-items: flex-start;
+  .hero-visual {
+    max-width: 420px;
   }
 
-  .stats-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .stats-wrap {
+    margin-top: -20px;
+    padding: 0 24px;
   }
 
-  .portfolio-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .section {
+    padding: 0 24px;
   }
 
-  .value-strip {
+  .value-grid {
     grid-template-columns: 1fr;
   }
 }
 
 @media only screen and (max-width: 640px) {
-  .hero {
-    min-height: auto;
-  }
-
-  .hero-inner {
-    padding: 20px;
+  .br-desktop {
+    display: none;
   }
 
   .headline {
-    font-size: 2.35em;
+    font-size: 2em;
   }
 
   .stats-strip {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .portfolio-grid {
     grid-template-columns: 1fr;
   }
+
+  .cta-card {
+    padding: 24px;
+  }
 }
 </style>
-

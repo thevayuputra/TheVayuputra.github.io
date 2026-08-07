@@ -16,7 +16,7 @@
         <router-link to="/" @click="closeMenu">Home</router-link>
         <router-link to="/game-projects" @click="closeMenu">Games</router-link>
         <!-- <router-link to="/other-projects" @click="closeMenu">Other Projects</router-link>       -->
-        <router-link to="/contact" @click="closeMenu">Contact</router-link>
+        <router-link class="nav-cta" to="/contact" @click="closeMenu">Contact</router-link>
       </nav>
     </div>
   </div>
@@ -57,18 +57,19 @@ export default defineComponent({
   position: sticky;
   top: 0;
   z-index: 9;
-  backdrop-filter:saturate(100%) blur(10px);
+  background: @accent;
 }
 
 .nav-bar {
   text-align: right;
-  padding: 20px;
+  padding: 16px 20px;
   line-height: 3em;
-  box-shadow: 0 2px 0 rgba(255,255,255,0.04);
   display: flex;
   align-items: center;
   justify-content: space-between;
   position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .menu-toggle {
@@ -87,16 +88,16 @@ export default defineComponent({
   width: 24px;
   height: 18px;
   position: relative;
-  
+
   span {
     display: block;
     width: 100%;
     height: 2px;
-    background-color: rgba(255, 255, 255, 0.9);
+    background-color: #ffffff;
     border-radius: 2px;
     transition: all 0.3s ease;
   }
-  
+
   &.active {
     span:nth-child(1) {
       transform: rotate(45deg) translate(7px, 7px);
@@ -113,17 +114,46 @@ export default defineComponent({
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 0;
+  gap: 4px;
 }
 
 .nav-links a {
-  text-transform: uppercase;
-  margin-left: 15px;
-  margin-right: 15px;
-  padding-bottom: 8px;
+  color: #ffffff;
+  font-size: 0.9em;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 999px;
   white-space: nowrap;
   display: inline-block;
   text-decoration: none;
+  opacity: 0.85;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.nav-links a:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.nav-links a.router-link-exact-active {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.nav-cta {
+  margin-left: 8px;
+  background: #ffffff !important;
+  color: @accent !important;
+  opacity: 1 !important;
+  font-weight: 700;
+}
+
+.nav-cta:hover {
+  background: #f0eeff !important;
+}
+
+.nav-cta.router-link-exact-active {
+  background: #ffffff !important;
 }
 
 .brand {
@@ -136,6 +166,7 @@ export default defineComponent({
   margin-right: auto;
   padding-bottom: 0;
   flex-shrink: 0;
+  opacity: 1 !important;
 }
 
 .brand-mark {
@@ -149,27 +180,9 @@ export default defineComponent({
 
 .brand-text {
   font-weight: 800;
-  font-size: 1.2em;
-  background: linear-gradient(90deg, #ffffff, #c7d2fe);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  text-shadow: 0 0 18px rgba(99,102,241,0.12);
-  transition: filter 0.2s ease;
-}
-
-/* Keep the brand always bright on all routes; disable hover/active changes */
-.brand { opacity: 1 !important; }
-.brand:hover { opacity: 1 !important; }
-.brand { filter: brightness(1.15) !important; }
-.brand .brand-text { filter: brightness(1.15) !important; }
-.brand:hover .brand-text { filter: brightness(1.15) !important; }
-.brand.router-link-active,
-.brand.router-link-exact-active { filter: brightness(1.15) !important; }
-
-.router-link-exact-active {
-  border: 0;
-  filter: brightness(1.15);
+  font-size: 1.15em;
+  letter-spacing: -0.01em;
+  color: #ffffff;
 }
 
 @media only screen and (max-width: 620px){
@@ -188,13 +201,11 @@ export default defineComponent({
     top: 100%;
     left: 0;
     right: 0;
-    background: rgba(17, 24, 39, 0.98);
-    backdrop-filter: saturate(100%) blur(10px);
+    background: @accentDark;
     flex-direction: column;
     align-items: flex-start;
     padding: 20px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     z-index: 9;
   }
 
@@ -208,12 +219,20 @@ export default defineComponent({
     margin-right: 0;
     padding: 12px 0;
     padding-bottom: 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     text-align: left;
   }
 
   .nav-links a:last-child {
     border-bottom: none;
+  }
+
+  .nav-cta {
+    margin-left: 0;
+    margin-top: 8px;
+    text-align: center;
+    padding: 12px 0;
+    border-bottom: none !important;
   }
 }
 

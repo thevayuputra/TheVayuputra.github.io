@@ -117,65 +117,74 @@ fetch(`${import.meta.env.BASE_URL}projectList.json`)
 html, body {
   margin: 0px;
   background-color: @bodyBgColor;
+  overflow-x: hidden;
 }
 
 #app {
   background-color: @contentBgColor;
   color: @textColor;
 
-  font-family: 'Karla', Helvetica, Arial, sans-serif;
+  font-family: 'Inter', Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  font-size: 1.1em;
-  line-height: 1.6em;
-  text-align: justify;
+  font-size: 1.02em;
+  line-height: 1.65em;
+  text-align: left;
+  letter-spacing: -0.005em;
 }
 
 h1, h2, h3, h4, h5 {
   text-align: left;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+}
+
+p {
+  color: @mutedTextColor;
 }
 
 a {
   color: @textColor;
   text-decoration: none;
-  opacity: 0.5;
+  opacity: 0.62;
+  transition: opacity 0.2s ease;
 }
 a:hover, .router-link-exact-active {
   opacity: 1;
 }
 
 h1 {
-  font-size: 2.5em;
-  font-weight: 100;
-  margin-top: -10px;
-  margin-bottom: 40px;
-  margin-left: -2px; // hack to make it "seem" more aligned with smaller text content
-  line-height: 1.1em;
+  font-size: 2.1em;
+  font-weight: 800;
+  margin-top: 0;
+  margin-bottom: 28px;
+  line-height: 1.15em;
 }
 
 .main {
-    padding: 12px;
+    padding: 20px 16px 40px 16px;
   }
 
 @media only screen and (min-width: 620px){
 
   #app {
     text-align: left;
-    line-height: 1.8em;
+    line-height: 1.75em;
   }
 
   h1 {
-    margin-top: 0.67em;
-    margin-bottom: 80px;
-    line-height: 0.7em;
+    font-size: 2.6em;
+    margin-top: 0.3em;
+    margin-bottom: 48px;
+    line-height: 1.1em;
   }
 
   .main {
-    padding: 0px 40px 40px 40px;
+    padding: 0px 40px 60px 40px;
   }
 
-  .main, .header, .footer {
+  .main {
     max-width: 1200px;
     margin: 0 auto;
   }

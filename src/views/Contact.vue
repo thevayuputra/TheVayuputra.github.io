@@ -1,6 +1,6 @@
 <template>
   <div>
-    
+
     <h2>Let’s build something fun together!</h2>
 
     <div style="margin-bottom:40px;">I’m a Unity Developer passionate about creating games that feel great to play. If you’re hiring or want to collaborate, I’d love to connect.</div>
@@ -15,7 +15,7 @@
           <div class="contact-text">TheVayuputra.github.io</div>
         </div>
       </a>
-      
+
       <a class="contact-card" href="mailto:vayuputra.developer@gmail.com" target="_blank" rel="noopener">
         <div class="contact-icon">
           <i class="fa fa-envelope-o"></i>
@@ -30,8 +30,9 @@
   </div>
 </template>
 
-<style scoped>
-/* Grid similar to About.vue languages section */
+<style scoped lang="less">
+@import '../css/variables.less';
+
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -53,64 +54,43 @@
 }
 
 .contact-card {
-  background: linear-gradient(135deg, rgba(236, 72, 153, 0.08), rgba(59, 130, 246, 0.05));
-  border: 2px solid rgba(236, 72, 153, 0.2);
-  border-radius: 16px;
+  background: @cardBgColor;
+  border: 1px solid @borderColor;
+  border-radius: @radius;
   padding: 24px;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   gap: 16px;
-  position: relative;
-  overflow: hidden;
   color: inherit;
   text-decoration: none;
-}
-
-.contact-card::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
-  transition: left 0.6s ease;
-}
-
-.contact-card:hover::after {
-  left: 100%;
+  opacity: 1;
 }
 
 .contact-card:hover {
-  background: linear-gradient(135deg, rgba(236, 72, 153, 0.12), rgba(59, 130, 246, 0.08));
-  border-color: rgba(236, 72, 153, 0.4);
+  border-color: @accent;
   transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(236, 72, 153, 0.25);
+  box-shadow: 0 16px 32px rgba(23, 20, 31, 0.1);
 }
 
 .contact-icon {
-  font-size: 3.5rem;
+  font-size: 2.2rem;
   flex-shrink: 0;
-  width: 80px;
-  height: 80px;
+  width: 72px;
+  height: 72px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(59, 130, 246, 0.15));
-  border-radius: 20px;
-  transition: all 0.4s ease;
-  border: 2px solid rgba(236, 72, 153, 0.3);
-  margin-bottom: 8px;
+  background: @accentSoft;
+  color: @accent;
+  border-radius: 18px;
+  transition: transform 0.25s ease;
 }
 
 .contact-card:hover .contact-icon {
-  transform: scale(1.15) rotate(5deg);
-  background: linear-gradient(135deg, rgba(236, 72, 153, 0.3), rgba(59, 130, 246, 0.25));
-  border-color: rgba(236, 72, 153, 0.5);
-  box-shadow: 0 8px 24px rgba(236, 72, 153, 0.3);
+  transform: scale(1.08);
 }
 
 .contact-content {
@@ -122,13 +102,13 @@
 
 .contact-content h3 {
   font-size: 1.2rem;
-  font-weight: 700;
+  font-weight: 800;
   margin: 0;
-  color: rgba(255, 255, 255, 0.95);
+  color: @textColor;
 }
 
 .contact-text {
-  color: rgba(255, 255, 255, 0.75);
+  color: @mutedTextColor;
   font-size: 0.95rem;
   word-break: break-word;
 }
@@ -138,13 +118,13 @@
     padding: 20px;
     gap: 14px;
   }
-  
+
   .contact-icon {
-    width: 70px;
-    height: 70px;
-    font-size: 3rem;
+    width: 64px;
+    height: 64px;
+    font-size: 2rem;
   }
-  
+
   .contact-content h3 {
     font-size: 1.1rem;
   }
