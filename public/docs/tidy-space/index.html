@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidy Space – Unity Template Guide | The Vayuputra</title>
+<meta name="description" content="Set up, customize and publish Tidy Space, a casual tidy-up puzzle template for Unity (Android and iOS).">
+<meta property="og:title" content="Tidy Space – Unity Template Guide">
+<meta property="og:description" content="Quick setup, level editor, ads, analytics and publishing for the Tidy Space Unity template.">
+<meta property="og:image" content="https://thevayuputra.github.io/docs/tidy-space/img/level-bedroom.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1d2340;
+    --ink-2: #4a5170;
+    --ink-3: #7a809b;
+    --navy: #17246b;
+    --blue: #1f7aff;
+    --blue-soft: #e8f1ff;
+    --yellow: #ffc21a;
+    --yellow-soft: #fff6d9;
+    --green: #22a35a;
+    --green-soft: #e5f6ec;
+    --red: #d9403a;
+    --red-soft: #fdeceb;
+    --bg: #ffffff;
+    --bg-2: #f6f7fb;
+    --line: #e5e7f0;
+    --radius: 12px;
+    --side: 260px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.65 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code, kbd, pre { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; }
+  code { background: var(--bg-2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; font-size: .86em; color: #23306e; overflow-wrap: anywhere; }
+  kbd { background: #fff; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 0 6px; font-size: .82em; }
+
+  /* Layout */
+  .layout { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); max-width: 1240px; margin: 0 auto; }
+  aside {
+    position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    padding: 28px 18px 28px 24px; border-right: 1px solid var(--line);
+  }
+  aside .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; }
+  aside .brand img { width: 120px; height: auto; }
+  aside nav a {
+    display: block; padding: 6px 10px; border-radius: 8px; color: var(--ink-2);
+    font-size: 14px; font-weight: 500; line-height: 1.35;
+  }
+  aside nav a.sub { padding-left: 24px; font-size: 13px; font-weight: 400; }
+  aside nav a:hover { background: var(--bg-2); text-decoration: none; color: var(--ink); }
+  aside nav a.active { background: var(--blue-soft); color: var(--navy); font-weight: 600; }
+  aside .side-foot { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
+  main { padding: 0 56px 96px; min-width: 0; }
+
+  /* Hero */
+  .hero {
+    margin: 0 -56px 8px; padding: 48px 56px 40px;
+    background: radial-gradient(1200px 400px at 80% -10%, #d9ecff 0%, rgba(217,236,255,0) 60%),
+                linear-gradient(180deg, #f3f8ff 0%, #ffffff 100%);
+    border-bottom: 1px solid var(--line);
+    display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: center;
+  }
+  .hero .logo { width: min(340px, 80%); height: auto; display: block; margin: 0 0 12px -8px; }
+  .hero h1 { font-size: 34px; line-height: 1.2; margin: 0 0 12px; color: var(--navy); letter-spacing: -.02em; }
+  .hero p.lead { font-size: 18px; color: var(--ink-2); margin: 0 0 20px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .badge { font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--ink-2); }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 15px; border: 1px solid transparent; }
+  .btn:hover { text-decoration: none; filter: brightness(.97); }
+  .btn.primary { background: var(--navy); color: #fff; }
+  .btn.ghost { background: #fff; color: var(--navy); border-color: var(--line); }
+  .hero .shot { width: 100%; height: auto; display: block; border-radius: 18px; box-shadow: 0 20px 50px rgba(23,36,107,.18); border: 4px solid #fff; }
+
+  /* Sections */
+  section { padding-top: 44px; }
+  h2 { font-size: 26px; line-height: 1.25; margin: 0 0 6px; color: var(--navy); letter-spacing: -.01em; display: flex; align-items: center; gap: 10px; }
+  h2 .num { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--yellow); color: var(--navy); font-size: 15px; font-weight: 800; flex: none; }
+  h3 { font-size: 19px; margin: 28px 0 8px; color: var(--ink); }
+  .sub-lead { color: var(--ink-2); margin: 0 0 18px; }
+  p { margin: 0 0 14px; }
+  ul, ol { margin: 0 0 14px; padding-left: 22px; }
+  li { margin: 4px 0; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 36px 0 0; }
+
+  /* Feature grid */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin: 8px 0 8px; }
+  .card { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; background: #fff; }
+  .card .ico { font-size: 22px; line-height: 1; margin-bottom: 8px; }
+  .card h4 { margin: 0 0 4px; font-size: 15.5px; }
+  .card p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+
+  /* Steps */
+  .steps { counter-reset: step; list-style: none; padding: 0; margin: 10px 0 16px; }
+  .steps > li { counter-increment: step; position: relative; padding: 2px 0 18px 52px; margin: 0; }
+  .steps > li::before {
+    content: counter(step); position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%;
+    background: var(--blue-soft); color: var(--navy); font-weight: 800; display: grid; place-items: center; font-size: 15px;
+  }
+  .steps > li:not(:last-child)::after { content: ""; position: absolute; left: 16.5px; top: 38px; bottom: 2px; width: 1px; background: var(--line); }
+  .steps > li > strong:first-child { display: block; margin-bottom: 2px; }
+
+  /* Callouts */
+  .callout { display: flex; gap: 12px; padding: 14px 16px; border-radius: var(--radius); margin: 14px 0 18px; font-size: 15px; }
+  .callout .ci { font-size: 19px; line-height: 1.4; flex: none; }
+  .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+  .callout.info { background: var(--blue-soft); }
+  .callout.tip { background: var(--green-soft); }
+  .callout.warn { background: var(--yellow-soft); }
+  .callout.danger { background: var(--red-soft); }
+
+  /* Code */
+  .code { position: relative; margin: 10px 0 18px; }
+  .code pre { margin: 0; background: #151a33; color: #e6e9f5; border-radius: var(--radius); padding: 16px 18px; overflow-x: auto; font-size: 13.5px; line-height: 1.6; }
+  .code .lang { position: absolute; top: 8px; left: 14px; font-size: 11px; color: #8b93b8; text-transform: uppercase; letter-spacing: .06em; }
+  .code pre.has-lang { padding-top: 30px; }
+  .code button {
+    position: absolute; top: 8px; right: 8px; background: #2a3160; color: #dfe4ff; border: 0; border-radius: 7px;
+    font: 600 12px Inter, sans-serif; padding: 5px 10px; cursor: pointer;
+  }
+  .code button:hover { background: #3a4380; }
+  .tok-c { color: #7f88b0; } .tok-k { color: #ff9ad5; } .tok-s { color: #a6e3a1; } .tok-t { color: #89c4ff; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin: 10px 0 18px; border: 1px solid var(--line); border-radius: var(--radius); }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--bg-2); font-weight: 600; color: var(--ink-2); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+  tr:last-child td { border-bottom: 0; }
+  td code { white-space: nowrap; }
+
+  /* Tree */
+  .tree { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; font: 13.5px/1.7 "JetBrains Mono", monospace; overflow-x: auto; white-space: pre; color: var(--ink); margin: 10px 0 18px; }
+  .tree .d { color: var(--navy); font-weight: 600; }
+  .tree .m { color: var(--ink-3); }
+
+  /* Tabs */
+  .tabs { border: 1px solid var(--line); border-radius: var(--radius); margin: 12px 0 18px; overflow: hidden; }
+  .tab-bar { display: flex; background: var(--bg-2); border-bottom: 1px solid var(--line); }
+  .tab-bar button { flex: 1; border: 0; background: transparent; padding: 12px 14px; font: 600 15px Inter, sans-serif; color: var(--ink-2); cursor: pointer; border-bottom: 2px solid transparent; }
+  .tab-bar button[aria-selected="true"] { color: var(--navy); background: #fff; border-bottom-color: var(--blue); }
+  .tab-panel { padding: 18px 20px 4px; }
+  .tab-panel[hidden] { display: none; }
+
+  /* Checklist */
+  .checklist { list-style: none; padding: 0; margin: 10px 0 8px; }
+  .checklist li { margin: 0; border-bottom: 1px solid var(--line); }
+  .checklist li:last-child { border-bottom: 0; }
+  .checklist label { display: flex; gap: 12px; align-items: flex-start; padding: 10px 4px; cursor: pointer; }
+  .checklist input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--green); flex: none; }
+  .checklist input:checked + span { color: var(--ink-3); text-decoration: line-through; }
+  .progress { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--ink-2); margin-top: 6px; }
+  .progress .bar { flex: 1; height: 8px; background: var(--bg-2); border-radius: 99px; overflow: hidden; border: 1px solid var(--line); }
+  .progress .bar i { display: block; height: 100%; width: 0; background: var(--green); transition: width .25s; }
+  .linkbtn { background: none; border: 0; color: var(--blue); font: 500 14px Inter, sans-serif; cursor: pointer; padding: 0; }
+
+  /* Toggles */
+  details { border: 1px solid var(--line); border-radius: var(--radius); margin: 10px 0; background: #fff; }
+  details summary { cursor: pointer; padding: 13px 16px; font-weight: 600; list-style: none; display: flex; gap: 10px; align-items: center; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::before { content: "▸"; color: var(--ink-3); transition: transform .15s; display: inline-block; }
+  details[open] summary::before { transform: rotate(90deg); }
+  details .body { padding: 0 16px 14px 36px; color: var(--ink-2); font-size: 15px; }
+  details .body p:last-child, details .body ul:last-child, details .body ol:last-child { margin-bottom: 0; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .support { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 10px; }
+  .support a.card { display: block; color: var(--ink); }
+  .support a.card:hover { text-decoration: none; border-color: var(--blue); }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 14px; }
+
+  /* Mobile */
+  .menu-btn { display: none; }
+  @media (max-width: 980px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    aside { position: fixed; inset: 0 auto 0 0; width: 280px; background: #fff; z-index: 20; transform: translateX(-100%); transition: transform .2s; box-shadow: 0 0 40px rgba(0,0,0,.15); }
+    aside.open { transform: none; }
+    .menu-btn { display: inline-flex; position: fixed; right: 16px; bottom: 16px; z-index: 30; background: var(--navy); color: #fff; border: 0; border-radius: 999px; padding: 12px 18px; font: 600 15px Inter, sans-serif; box-shadow: 0 8px 24px rgba(23,36,107,.3); cursor: pointer; }
+    main { padding: 0 20px 80px; }
+    .hero { margin: 0 -20px 8px; padding: 32px 20px; grid-template-columns: 1fr; gap: 24px; }
+    .hero h1 { font-size: 28px; }
+    .two { grid-template-columns: 1fr; }
+    td code { white-space: normal; }
+  }
+  @media print {
+    aside, .menu-btn, .code button { display: none !important; }
+    .layout { display: block; }
+    details { break-inside: avoid; }
+    details .body { display: block !important; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside id="side">
+  <div class="brand"><img src="img/logo.png" alt="Tidy Space"></div>
+  <nav id="toc">
+    <a href="#overview">Overview</a>
+    <a href="#requirements">Requirements</a>
+    <a href="#setup">Quick setup</a>
+    <a href="#structure">Project structure</a>
+    <a href="#customize">Make it yours</a>
+    <a class="sub" href="#branding">Name, icon, art</a>
+    <a class="sub" href="#levels">Levels</a>
+    <a class="sub" href="#economy">Economy</a>
+    <a href="#ads">Ads (AdMob)</a>
+    <a href="#analytics">Analytics</a>
+    <a href="#publish">Build &amp; publish</a>
+    <a class="sub" href="#android">Android</a>
+    <a class="sub" href="#ios">iOS</a>
+    <a href="#checklist">Launch checklist</a>
+    <a href="#troubleshooting">Troubleshooting</a>
+    <a href="#support">Support</a>
+  </nav>
+  <div class="side-foot">Version 1.0.0 · Unity 6000.0 LTS<br>Docs also in <code>Documentation/</code></div>
+</aside>
+
+<main>
+
+<header class="hero" id="top">
+  <div>
+    <img class="logo" src="img/logo.png" alt="Tidy Space logo">
+    <h1>Tidy Space: set up, customize and publish</h1>
+    <p class="lead">A casual tidy-up puzzle template for Unity. This page takes you from importing the package to a build on Google Play and the App Store.</p>
+    <div class="badges">
+      <span class="badge">Unity 6000.0 LTS</span>
+      <span class="badge">URP</span>
+      <span class="badge">Input System</span>
+      <span class="badge">Android · iOS</span>
+      <span class="badge">Portrait</span>
+    </div>
+    <div class="btns">
+      <a class="btn primary" href="#setup">Start the quick setup →</a>
+      <a class="btn ghost" href="#support">Get help</a>
+    </div>
+  </div>
+  <div><img class="shot" src="img/level-bedroom.jpg" alt="A messy bedroom level from Tidy Space" width="900" height="900"></div>
+</header>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <h2><span class="num">1</span>Overview</h2>
+  <p class="sub-lead">Every level is a messy room full of overlapping items. Boxes at the top ask for a kind of item and a count. The player taps free items to pack them. An item that fits no open box waits in the slot tray, and a full tray loses the level. Pack every box to win.</p>
+  <div class="grid">
+    <div class="card"><div class="ico">🏠</div><h4>25 ready levels</h4><p>Each in its own room, with a play order and a repeat loop after the last level.</p></div>
+    <div class="card"><div class="ico">🛠️</div><h4>Level editor in Unity</h4><p>Item and room library, smart drop, auto fill, auto boxes, a "Can it be won?" check and Test Play.</p></div>
+    <div class="card"><div class="ico">🧩</div><h4>Covered items</h4><p>An item can be picked only when nothing lies on it. Zoom, pan, idle hint and a level 1 tutorial.</p></div>
+    <div class="card"><div class="ico">💰</div><h4>Economy</h4><p>Coins, 5 lives with a 5-minute refill, 3 boosters, extra boxes and slots, revives.</p></div>
+    <div class="card"><div class="ico">💾</div><h4>Level save</h4><p>Every action is saved, so a level resumes exactly where the player left it.</p></div>
+    <div class="card"><div class="ico">📺</div><h4>Ads ready</h4><p>Rewarded, interstitial and banner ads through Google Mobile Ads (AdMob), one switch to turn on.</p></div>
+    <div class="card"><div class="ico">📊</div><h4>Analytics layer</h4><p>Game events in one place, ready to connect to any analytics service.</p></div>
+    <div class="card"><div class="ico">🔊</div><h4>Sound and vibration</h4><p>Music, sound effects and vibration, each with its own toggle in Settings.</p></div>
+  </div>
+</section>
+
+<!-- REQUIREMENTS -->
+<section id="requirements">
+  <h2><span class="num">2</span>Requirements</h2>
+  <div class="table-wrap"><table>
+    <tr><th>What</th><th>Version / setting</th></tr>
+    <tr><td>Unity Editor</td><td>6000.0.67f1 (Unity 6 LTS) or a newer 6000.0.x</td></tr>
+    <tr><td>Render pipeline</td><td>Universal Render Pipeline, <code>com.unity.render-pipelines.universal</code></td></tr>
+    <tr><td>Input</td><td>Input System package, <code>com.unity.inputsystem</code></td></tr>
+    <tr><td>UI</td><td>uGUI with TextMesh Pro (<code>com.unity.ugui</code>), 2D Sprite (<code>com.unity.2d.sprite</code>)</td></tr>
+    <tr><td>Targets</td><td>Android and iOS, portrait only</td></tr>
+  </table></div>
+  <div class="callout info"><span class="ci">💡</span><p>The Universal 2D and Universal 3D project templates already include URP, uGUI and 2D Sprite. Unity offers to add the Input System when you import the package.</p></div>
+</section>
+
+<!-- SETUP -->
+<section id="setup">
+  <h2><span class="num">3</span>Quick setup</h2>
+  <p class="sub-lead">About 5 minutes. Do these steps once, in this order.</p>
+  <ol class="steps">
+    <li><strong>Create a project</strong>Use the <em>Universal 2D</em> or <em>Universal 3D</em> template in Unity 6000.0.67f1 or a newer 6000.0.x.</li>
+    <li><strong>Import Tidy Space</strong>Import the package from the Asset Store (Package Manager → My Assets). When Unity asks to enable the new Input System, click <em>Yes</em>. The Editor restarts.<br>If you missed the prompt: <em>Project Settings → Player → Other Settings → Active Input Handling</em> = <code>Input System Package (New)</code> or <code>Both</code>.</li>
+    <li><strong>Set the render pipeline</strong><em>Project Settings → Graphics → Default Render Pipeline</em> = <code>Assets/TheVayuputra/URPSettings/URP_B</code>. In <em>Project Settings → Quality</em>, set the same asset on every quality level, or leave those fields empty.</li>
+    <li><strong>Import TMP Essentials (if asked)</strong>If TextMesh Pro asks for its Essential Resources, import them. You can also use <em>Window → TextMeshPro → Import TMP Essential Resources</em>.</li>
+    <li><strong>Add the scene to the build</strong>Open <code>Assets/TheVayuputra/TidySpace/Scene/Main.unity</code> and add it to <em>File → Build Profiles → Scene List</em>. It must be the only scene, or the first.</li>
+    <li><strong>Press Play</strong>The home menu opens, and level 1 starts with the tutorial.</li>
+  </ol>
+  <div class="callout tip"><span class="ci">✅</span>
+    <div>
+      <p><strong>Done for you on import:</strong></p>
+      <ul>
+        <li>Layers 6 <code>Level</code> and 7 <code>LevelItem</code> are named the first time the project opens. The level preview camera draws only these two layers. If a slot already has another name, the Console shows a warning: free that slot and reopen the project.</li>
+        <li>DOTween ships inside the package at <code>Assets/TheVayuputra/Plugins/Demigiant</code>. If your project already has DOTween, keep only one copy.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Menus</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Menu</th><th>What it does</th></tr>
+    <tr><td><em>Vayuputra → TidySpace → Level Editor → Level Editor</em></td><td>Make and edit levels.</td></tr>
+    <tr><td><em>Vayuputra → TidySpace → Level Editor → Library</em></td><td>Item categories (pictures) and rooms (backgrounds).</td></tr>
+    <tr><td><em>Vayuputra → Documentation</em></td><td>Opens the full text documentation.</td></tr>
+    <tr><td><em>Vayuputra → Support</em></td><td>Opens the Discord server.</td></tr>
+    <tr><td><em>Debug Game</em> (Play mode)</td><td>Next / Previous / Complete Level, Add Coin, Add Boosters, Reset Data.</td></tr>
+  </table></div>
+</section>
+
+<!-- STRUCTURE -->
+<section id="structure">
+  <h2><span class="num">4</span>Project structure</h2>
+  <p class="sub-lead">Everything lives under <code>Assets/TheVayuputra</code>.</p>
+<div class="tree"><span class="d">Assets/TheVayuputra/</span>
+├─ <span class="d">TidySpace/</span>
+│  ├─ <span class="d">Scene/</span>              Main.unity <span class="m">(the game)</span>, LevelEditor.unity <span class="m">(editor only)</span>
+│  ├─ <span class="d">Script/Core/</span>        Level, LevelManager, LevelData, level save, boosters
+│  ├─ <span class="d">Script/Gameplay/</span>    Rules, items, camera and input, hints, tutorial, FX
+│  ├─ <span class="d">Script/UI/</span>          Popups, HUD, loading screen
+│  ├─ <span class="d">Script/Other/</span>       GameManager, GameData <span class="m">(saves, economy)</span>, SoundManager, Haptics
+│  ├─ <span class="d">Script/Analytics/</span>   Analytics, events list, provider interface
+│  ├─ <span class="d">Script/Editor/</span>      Level editor, Debug Game menu, layer setup
+│  ├─ <span class="d">Resources/Levels/</span>   Level_1 … Level_25 <span class="m">(number = play order)</span>
+│  ├─ <span class="d">Library/</span>            Item categories and rooms for the level editor
+│  ├─ <span class="d">Prefab/</span>             Gameplay, HUD, popups, particles, LoadingCanvas, SoundManager
+│  └─ <span class="d">GUI/  FX/  Fonts/  Sound/</span>
+├─ <span class="d">TheVayuputra Core/</span>     Popups, ObservableValue, Ads, UI Particle, Vayuputra menu
+├─ <span class="d">Plugins/Demigiant/</span>     DOTween
+├─ <span class="d">URPSettings/</span>          URP_B, URP_Renderer
+└─ <span class="d">Documentation/</span>        Documentation, Changelog, Third-Party Notices</div>
+  <p>The game runs in one scene. Main holds <code>GameManager</code>, <code>LevelManager</code>, <code>LevelParent</code> (the room, idle hint, highlights, boosters), the Canvas with <code>UIManager</code> and every popup, the <code>AdsManager</code> and the <code>SoundManager</code>.</p>
+</section>
+
+<!-- CUSTOMIZE -->
+<section id="customize">
+  <h2><span class="num">5</span>Make it yours</h2>
+  <p class="sub-lead">Change these before you publish, so your game is not a copy of the demo.</p>
+
+  <h3 id="branding">Name, icon and art</h3>
+  <ul>
+    <li><strong>Name and company:</strong> <em>Project Settings → Player</em>: Company Name, Product Name, Version.</li>
+    <li><strong>App icon and splash:</strong> <em>Player → Icon</em> (Default Icon) and <em>Splash Image</em>.</li>
+    <li><strong>Logo and UI art:</strong> sprites in <code>TidySpace/GUI</code>. To keep every reference, replace a picture with one of the same name and size.</li>
+    <li><strong>Loading screen:</strong> <code>GUI/Loading/Loading_BG</code> on <code>Prefab/LoadingCanvas</code>.</li>
+    <li><strong>Music and sounds:</strong> clips in <code>TidySpace/Sound</code>, set on the <code>SoundManager</code> prefab.</li>
+    <li><strong>Font:</strong> Lilita One (TextMesh Pro asset in <code>TidySpace/Fonts</code>).</li>
+  </ul>
+
+  <h3 id="levels">Levels</h3>
+  <p>Levels are <code>LevelData</code> assets in <code>Resources/Levels</code>, named <code>Level_1</code>, <code>Level_2</code>… The number is the play order. On the <code>LevelManager</code> in Main, set <strong>Total Levels</strong> (how many there are) and <strong>Repeat Level From</strong> (after the last level, play continues from this one).</p>
+  <ol class="steps">
+    <li><strong>Open the editor</strong><em>Vayuputra → TidySpace → Level Editor → Level Editor</em>. It opens its own scene. Press <kbd>?</kbd> in its toolbar for the keys.</li>
+    <li><strong>Fill the library</strong><em>Library</em>: <em>+ New Room…</em> (a background picture) and <em>+ New Category</em>, then drop item pictures on the grid. Tap outlines are traced for you.</li>
+    <li><strong>Create a level</strong><em>+ New Level</em>: pick a name and a room. Draw the room map once per room (floors, tables, rails) so pictures land on surfaces by themselves.</li>
+    <li><strong>Place items</strong><em>Items</em> tab: drag pictures into the Scene view, or use the <em>Auto Fill</em> tab. Covering (which item lies on which) is worked out from the outlines.</li>
+    <li><strong>Make the boxes</strong><em>Boxes</em> tab → <em>Auto-fill Boxes</em> plans a winnable order. Edit it if you want.</li>
+    <li><strong>Check, test, save</strong><em>Level</em> tab → <em>Checks → Can it be won?</em>, then <em>▶ Test Play</em>, then <em>Save</em>.</li>
+  </ol>
+  <div class="callout warn"><span class="ci">⚠️</span><p>Changing the play order renames the <code>Level_N</code> assets and sets Total Levels on the LevelManager of the open scene. Open Main first, or set Total Levels by hand afterwards.</p></div>
+  <p>Per-level rules (in the <em>Level</em> tab): how many box places and slots there are and how many start open, and the <strong>Idle Hint Time</strong> (seconds without input before an item is highlighted; 0 = off).</p>
+
+  <h3 id="economy">Economy</h3>
+  <p>All numbers are constants at the top of <code>Script/Other/GameData.cs</code>.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Constant</th><th>Default</th><th>Meaning</th></tr>
+    <tr><td><code>StartCoinCount</code></td><td>200</td><td>Coins on a new save</td></tr>
+    <tr><td><code>LevelCompleteRewardCoin</code></td><td>50</td><td>Win reward (×2 with a rewarded ad)</td></tr>
+    <tr><td><code>MaxLife</code> / <code>LifeRechargeSeconds</code></td><td>5 / 300</td><td>Lives, one back every 5 minutes</td></tr>
+    <tr><td><code>RefillLifeCoinPrice</code></td><td>500</td><td>Refill all lives</td></tr>
+    <tr><td><code>BoosterStartCount</code></td><td>3</td><td>Free boosters of each kind</td></tr>
+    <tr><td><code>FillBoxCoinPrice</code> · <code>SlotCleanerCoinPrice</code> · <code>HighlightTargetCoinPrice</code></td><td>100</td><td>One booster</td></tr>
+    <tr><td><code>FillBoxUnlockLevel</code> · <code>SlotCleanerUnlockLevel</code> · <code>HighlightTargetUnlockLevel</code></td><td>2 · 3 · 4</td><td>Level where each booster unlocks</td></tr>
+    <tr><td><code>ExtraBoxCoinPrice</code> · <code>ExtraSlotCoinPrice</code></td><td>100</td><td>Open a locked box place / slot</td></tr>
+    <tr><td><code>NoInterstitialAdsFirstGameCount</code></td><td>2</td><td>No interstitial in the first levels</td></tr>
+    <tr><td><code>ShowInterstitialAdsParGameCount</code></td><td>1</td><td>Then one every N finished levels</td></tr>
+  </table></div>
+  <p>Progress is saved in PlayerPrefs with the prefix <code>TidySpace_</code>. If you rename your game, change <code>GameData.SAVE_PREFIX</code> before the first release, not after.</p>
+</section>
+
+<!-- ADS -->
+<section id="ads">
+  <h2><span class="num">6</span>Ads (Google AdMob)</h2>
+  <p class="sub-lead">Until you set up AdMob, ads are simulated: an interstitial closes at once and a rewarded ad gives its reward. The Console then says <code>REQUIRED GOOGLE AD MOB IN PROJECT</code>. The game is fully playable this way.</p>
+  <ol class="steps">
+    <li><strong>Create your AdMob app</strong>In <a href="https://admob.google.com" target="_blank" rel="noopener">AdMob</a>, add an Android app and an iOS app. Create a banner, an interstitial and a rewarded ad unit for each.</li>
+    <li><strong>Import the plugin</strong>Download the Google Mobile Ads Unity Plugin from <a href="https://github.com/googleads/googleads-mobile-unity/releases" target="_blank" rel="noopener">GitHub releases</a> and import it.</li>
+    <li><strong>Enter your App IDs</strong><em>Assets → Google Mobile Ads → Settings</em>: the Android and iOS App IDs (<code>ca-app-pub-…~…</code>).</li>
+    <li><strong>Resolve Android libraries</strong><em>Assets → External Dependency Manager → Android Resolver → Force Resolve</em>.</li>
+    <li><strong>Switch the ad code on</strong>Open <code>TheVayuputra Core/Script/Ads/AdsManagerGoogleAds.cs</code> and remove the <code>//</code> on line 1:
+      <div class="code"><span class="lang">C#</span><pre class="has-lang"><span class="tok-c">// before</span>
+<span class="tok-c">//#define IS_ADMOB_PLUGIN_SETUP</span>
+
+<span class="tok-c">// after</span>
+<span class="tok-k">#define</span> IS_ADMOB_PLUGIN_SETUP</pre><button type="button">Copy</button></div>
+    </li>
+    <li><strong>Put in your ad unit IDs</strong>Select the <code>AdsManager</code> object in Main. Replace the Google test IDs with your own (banner, interstitial and rewarded, for Android and iOS), and tick the ad types you use.</li>
+  </ol>
+  <div class="two">
+    <div class="callout danger"><span class="ci">⛔</span><p>Test with the Google test IDs that are already filled in. Never tap your own live ads: AdMob can close your account for it.</p></div>
+    <div class="callout info"><span class="ci">📍</span><p><strong>Where ads show:</strong> an interstitial after a won or lost level. Rewarded ads for x2 coins, revives, extra boxes and slots, boosters and lives.</p></div>
+  </div>
+</section>
+
+<!-- ANALYTICS -->
+<section id="analytics">
+  <h2><span class="num">7</span>Analytics</h2>
+  <p class="sub-lead">Game code calls <code>Analytics.Log(AnalyticsEvents.X, parameters)</code>. No service is connected yet. In the Editor, every event appears in the Console as <code>[Analytics] …</code>.</p>
+  <p>To send events to Firebase, GameAnalytics, Unity Analytics or any other service, write one class with the <code>IAnalyticsProvider</code> interface that calls that service's SDK:</p>
+  <div class="code"><span class="lang">C#</span><pre class="has-lang"><span class="tok-k">using</span> System.Collections.Generic;
+<span class="tok-k">using</span> TidySpace;
+
+<span class="tok-k">public class</span> <span class="tok-t">MyAnalyticsProvider</span> : <span class="tok-t">IAnalyticsProvider</span>
+{
+    <span class="tok-k">public string</span> Name =&gt; <span class="tok-s">"MyService"</span>;
+    <span class="tok-k">public bool</span> IsReady { <span class="tok-k">get</span>; <span class="tok-k">private set</span>; }
+
+    <span class="tok-k">public void</span> Initialize()
+    {
+        <span class="tok-c">// Start the SDK here, then set IsReady = true when it can take events.</span>
+        IsReady = <span class="tok-k">true</span>;
+    }
+
+    <span class="tok-k">public void</span> LogEvent(<span class="tok-k">string</span> eventName, <span class="tok-t">Dictionary</span>&lt;<span class="tok-k">string</span>, <span class="tok-k">string</span>&gt; parameters) { <span class="tok-c">/* SDK call */</span> }
+    <span class="tok-k">public void</span> LogProgression(<span class="tok-t">ProgressionStatus</span> status, <span class="tok-k">string</span> environment, <span class="tok-k">string</span> stage, <span class="tok-k">float</span> value) { <span class="tok-c">/* SDK call */</span> }
+    <span class="tok-k">public void</span> SetUserProperty(<span class="tok-k">string</span> key, <span class="tok-k">string</span> value) { <span class="tok-c">/* SDK call */</span> }
+}</pre><button type="button">Copy</button></div>
+  <p>Then pass it in <code>GameManager.InitializeAnalytics()</code>:</p>
+  <div class="code"><span class="lang">C#</span><pre class="has-lang">Analytics.Initialize(<span class="tok-k">new</span> <span class="tok-t">MyAnalyticsProvider</span>());</pre><button type="button">Copy</button></div>
+  <div class="callout tip"><span class="ci">✅</span><p>Events sent before the SDK is ready are kept and sent once it is, so the first tutorial steps are not lost. Event names are listed in <code>Script/Analytics/AnalyticsEvents.cs</code>.</p></div>
+</section>
+
+<!-- PUBLISH -->
+<section id="publish">
+  <h2><span class="num">8</span>Build &amp; publish</h2>
+  <p class="sub-lead">Before the first build, in <em>Project Settings → Player</em>:</p>
+  <ul>
+    <li><strong>Identification:</strong> Package Name / Bundle Identifier, for example <code>com.yourcompany.tidyspace</code>. You cannot change it after the first release.</li>
+    <li><strong>Orientation:</strong> <em>Resolution and Presentation → Default Orientation</em> = <code>Portrait</code>.</li>
+    <li><strong>Scene List:</strong> only <code>Scene/Main.unity</code>.</li>
+    <li>Run <em>Debug Game → Reset Data</em> in Play mode once, so your test saves don't hide first-time problems.</li>
+  </ul>
+
+  <div class="tabs" data-tabs>
+    <div class="tab-bar" role="tablist">
+      <button role="tab" aria-selected="true" aria-controls="android" id="tab-android">🤖 Android · Google Play</button>
+      <button role="tab" aria-selected="false" aria-controls="ios" id="tab-ios">🍎 iOS · App Store</button>
+    </div>
+    <div class="tab-panel" id="android" role="tabpanel" aria-labelledby="tab-android">
+      <ol class="steps">
+        <li><strong>Switch platform</strong><em>File → Build Profiles → Android → Switch Platform</em>.</li>
+        <li><strong>Player settings</strong><em>Other Settings</em>: Scripting Backend <code>IL2CPP</code>; Target Architectures <code>ARMv7</code> and <code>ARM64</code>; Minimum API Level 23 or higher; Target API Level <code>Automatic (highest installed)</code>.</li>
+        <li><strong>Keystore</strong><em>Publishing Settings → Keystore Manager</em>: create a keystore. Back it up with its passwords: every update must be signed with it.</li>
+        <li><strong>Build the bundle</strong>Tick <em>Build App Bundle (Google Play)</em>. Raise <em>Bundle Version Code</em> for every upload, then click <em>Build</em>.</li>
+        <li><strong>Upload</strong>In <a href="https://play.google.com/console" target="_blank" rel="noopener">Google Play Console</a>, create the app and upload the <code>.aab</code> to internal testing first.</li>
+        <li><strong>Store listing and review</strong>Fill in the store listing, content rating, Data safety (AdMob collects device IDs), ads declaration and privacy policy link. Then send it for review.</li>
+      </ol>
+    </div>
+    <div class="tab-panel" id="ios" role="tabpanel" aria-labelledby="tab-ios" hidden>
+      <ol class="steps">
+        <li><strong>Switch platform</strong><em>File → Build Profiles → iOS → Switch Platform</em>. You need a Mac with Xcode to finish.</li>
+        <li><strong>Player settings</strong>Bundle Identifier, Version, Build number (raise it for every upload), Target minimum iOS Version <code>13.0</code>.</li>
+        <li><strong>AdMob on iOS</strong>Add the iOS App ID in Google Mobile Ads Settings. If you ask for tracking, add the App Tracking Transparency text.</li>
+        <li><strong>Build and sign</strong>Build, then open the Xcode project (<code>.xcworkspace</code> if CocoaPods made one). Under <em>Signing &amp; Capabilities</em>, choose your Team.</li>
+        <li><strong>Archive and upload</strong><em>Product → Archive</em>, then <em>Distribute App → App Store Connect</em>.</li>
+        <li><strong>Submit</strong>In <a href="https://appstoreconnect.apple.com" target="_blank" rel="noopener">App Store Connect</a>, add screenshots, a description, the privacy details and a privacy policy link. Test with TestFlight, then submit for review.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="callout warn"><span class="ci">📄</span><p>Both stores require a privacy policy page if your game shows ads or collects analytics. Host one and link it in the store listing.</p></div>
+</section>
+
+<!-- CHECKLIST -->
+<section id="checklist">
+  <h2><span class="num">9</span>Launch checklist</h2>
+  <p class="sub-lead">Tick these off before you upload. Your ticks are saved in this browser.</p>
+  <ul class="checklist" id="cl">
+    <li><label><input type="checkbox" data-k="name"><span>Product name, company, icon and splash are yours</span></label></li>
+    <li><label><input type="checkbox" data-k="id"><span>Package name / Bundle ID is set (and final)</span></label></li>
+    <li><label><input type="checkbox" data-k="portrait"><span>Default orientation is Portrait; Main is the only scene in the build</span></label></li>
+    <li><label><input type="checkbox" data-k="levels"><span>Total Levels on LevelManager matches the Level_N assets</span></label></li>
+    <li><label><input type="checkbox" data-k="play"><span>Levels 1–5 played on a real phone: tutorial, boxes, slots, win, lose, revives, boosters</span></label></li>
+    <li><label><input type="checkbox" data-k="resume"><span>App closed in the middle of a level reopens in the same spot</span></label></li>
+    <li><label><input type="checkbox" data-k="toggles"><span>Music, sound and vibration toggles work and stay off after a restart</span></label></li>
+    <li><label><input type="checkbox" data-k="lives"><span>Lose 5 times: the More Lives popup and refill timer work</span></label></li>
+    <li><label><input type="checkbox" data-k="ads"><span>AdMob: define on, App IDs set, your ad unit IDs in AdsManager (test IDs while testing)</span></label></li>
+    <li><label><input type="checkbox" data-k="reward"><span>Every rewarded button gives its reward once</span></label></li>
+    <li><label><input type="checkbox" data-k="analytics"><span>Analytics provider connected (optional) and events show in its dashboard</span></label></li>
+    <li><label><input type="checkbox" data-k="keystore"><span>Android keystore backed up with its passwords</span></label></li>
+    <li><label><input type="checkbox" data-k="privacy"><span>Privacy policy is online and linked in the store listing</span></label></li>
+    <li><label><input type="checkbox" data-k="reset"><span>Debug Game → Reset Data run before the final test</span></label></li>
+  </ul>
+  <div class="progress"><span id="cl-count">0 / 14</span><span class="bar"><i id="cl-bar"></i></span><button class="linkbtn" id="cl-reset" type="button">Clear</button></div>
+</section>
+
+<!-- TROUBLESHOOTING -->
+<section id="troubleshooting">
+  <h2><span class="num">10</span>Troubleshooting</h2>
+  <details><summary>Everything is pink or black</summary><div class="body"><p>The render pipeline is not set. Set <code>URPSettings/URP_B</code> as the Default Render Pipeline in <em>Project Settings → Graphics</em> (Quick setup step 3).</p></div></details>
+  <details><summary>Taps do nothing, or an InvalidOperationException mentions the Input class</summary><div class="body"><p>Set <em>Player → Active Input Handling</em> to <code>Input System Package (New)</code> or <code>Both</code>, and let the Editor restart.</p></div></details>
+  <details><summary>Text is missing</summary><div class="body"><p>Import the TextMesh Pro Essential Resources: <em>Window → TextMeshPro → Import TMP Essential Resources</em>.</p></div></details>
+  <details><summary>Level preview pictures are empty</summary><div class="body"><p>Layers 6 <code>Level</code> and 7 <code>LevelItem</code> are missing or renamed. Look for the layer setup warning in the Console, free those slots in <em>Tags and Layers</em>, and reopen the project.</p></div></details>
+  <details><summary>"No level at Resources/Levels/Level_N"</summary><div class="body"><p>Total Levels on the LevelManager is higher than the number of <code>Level_N</code> assets. Lower it, or add the missing levels.</p></div></details>
+  <details><summary>DOTween errors after import</summary><div class="body"><p>The project has two copies of DOTween. Delete one: either <code>Assets/TheVayuputra/Plugins/Demigiant</code> or your own copy.</p></div></details>
+  <details><summary>Ads never show on a device</summary><div class="body"><ul><li><code>IS_ADMOB_PLUGIN_SETUP</code> is not defined, or the App ID is missing in Google Mobile Ads Settings.</li><li>The ad unit IDs on AdsManager are empty or belong to the other platform.</li><li>A new AdMob app can take a few hours before live ads start to fill.</li></ul></div></details>
+  <details><summary>Android build fails on dependencies</summary><div class="body"><p>Run <em>External Dependency Manager → Android Resolver → Force Resolve</em>, and make sure the Android SDK and JDK from Unity Hub are installed.</p></div></details>
+</section>
+
+<!-- SUPPORT -->
+<section id="support">
+  <h2><span class="num">11</span>Support</h2>
+  <p class="sub-lead">Stuck, or found a bug? Reach us here.</p>
+  <div class="support">
+    <a class="card" href="https://discord.gg/gx6TmaxMKX" target="_blank" rel="noopener"><div class="ico">💬</div><h4>Discord</h4><p>Ask questions and get updates.</p></a>
+    <a class="card" href="mailto:vayuputra.developer@gmail.com?subject=Tidy%20Space%20support"><div class="ico">✉️</div><h4>Email</h4><p>vayuputra.developer@gmail.com</p></a>
+    <div class="card"><div class="ico">📘</div><h4>Offline docs</h4><p><em>Vayuputra → Documentation</em> in Unity opens the full text guide, with every level editor feature.</p></div>
+  </div>
+  <h3>Third-party software</h3>
+  <p>Included: DOTween (Demigiant), Particle Effect For UGUI (MIT), Lilita One and Noto Sans fonts (SIL OFL 1.1). Not included: Google Mobile Ads Unity Plugin (Apache 2.0). Full details are in <code>Documentation/Third-Party Notices.txt</code>.</p>
+  <footer>© The Vayuputra · <a href="/">thevayuputra.github.io</a> · <a href="#top">Back to top ↑</a></footer>
+</section>
+
+</main>
+</div>
+<button class="menu-btn" id="menu-btn" type="button" aria-controls="side" aria-expanded="false">☰ Contents</button>
+
+<script>
+(function () {
+  // Copy buttons
+  document.querySelectorAll('.code button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var text = b.parentElement.querySelector('pre').innerText;
+      navigator.clipboard.writeText(text).then(function () {
+        b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1400);
+      });
+    });
+  });
+
+  // Tabs (also opened by #android / #ios links)
+  document.querySelectorAll('[data-tabs]').forEach(function (box) {
+    var tabs = box.querySelectorAll('[role=tab]');
+    function show(id) {
+      tabs.forEach(function (t) {
+        var on = t.getAttribute('aria-controls') === id;
+        t.setAttribute('aria-selected', on);
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    }
+    tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.getAttribute('aria-controls')); }); });
+    function fromHash() { var h = location.hash.slice(1); if (h === 'android' || h === 'ios') show(h); }
+    window.addEventListener('hashchange', fromHash); fromHash();
+  });
+
+  // Checklist saved in localStorage
+  var KEY = 'tidyspace-launch-checklist';
+  var saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  var boxes = document.querySelectorAll('#cl input');
+  function update() {
+    var n = 0; boxes.forEach(function (b) { if (b.checked) n++; });
+    document.getElementById('cl-count').textContent = n + ' / ' + boxes.length;
+    document.getElementById('cl-bar').style.width = (100 * n / boxes.length) + '%';
+  }
+  boxes.forEach(function (b) {
+    b.checked = !!saved[b.dataset.k];
+    b.addEventListener('change', function () {
+      saved[b.dataset.k] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      update();
+    });
+  });
+  document.getElementById('cl-reset').addEventListener('click', function () {
+    saved = {}; try { localStorage.removeItem(KEY); } catch (e) {}
+    boxes.forEach(function (b) { b.checked = false; }); update();
+  });
+  update();
+
+  // Contents: highlight the section on screen
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function spy() {
+    var y = window.scrollY + 120, cur = 0;
+    targets.forEach(function (t, i) { if (t && t.offsetParent !== null && t.getBoundingClientRect().top + window.scrollY <= y) cur = i; });
+    links.forEach(function (a, i) { a.classList.toggle('active', i === cur); });
+  }
+  window.addEventListener('scroll', spy, { passive: true }); spy();
+
+  // Mobile menu
+  var side = document.getElementById('side'), btn = document.getElementById('menu-btn');
+  btn.addEventListener('click', function () {
+    var open = side.classList.toggle('open'); btn.setAttribute('aria-expanded', open);
+  });
+  links.forEach(function (a) { a.addEventListener('click', function () { side.classList.remove('open'); btn.setAttribute('aria-expanded', false); }); });
+})();
+</script>
+</body>
+</html>
