@@ -303,11 +303,11 @@
   <h3>Menus</h3>
   <div class="table-wrap"><table>
     <tr><th>Menu</th><th>What it does</th></tr>
-    <tr><td><em>Vayuputra → TidySpace → Level Editor → Level Editor</em></td><td>Make and edit levels.</td></tr>
-    <tr><td><em>Vayuputra → TidySpace → Level Editor → Library</em></td><td>Item categories (pictures) and rooms (backgrounds).</td></tr>
-    <tr><td><em>Vayuputra → Documentation</em></td><td>Opens this guide.</td></tr>
-    <tr><td><em>Vayuputra → Support</em></td><td>Opens the Discord server.</td></tr>
-    <tr><td><em>Debug Game</em> (Play mode)</td><td>Next / Previous / Complete Level, Add Coin, Add Boosters, Reset Data.</td></tr>
+    <tr><td><em>Tools → Vayuputra → TidySpace → Level Editor → Level Editor</em></td><td>Make and edit levels.</td></tr>
+    <tr><td><em>Tools → Vayuputra → TidySpace → Level Editor → Library</em></td><td>Item categories (pictures) and rooms (backgrounds).</td></tr>
+    <tr><td><em>Tools → Vayuputra → Documentation</em></td><td>Opens this guide.</td></tr>
+    <tr><td><em>Tools → Vayuputra → Support</em></td><td>Opens the Discord server.</td></tr>
+    <tr><td><em>Tools → Vayuputra → TidySpace → Debug Game</em> (Play mode)</td><td>Next / Previous / Complete Level, Add Coin, Add Boosters, Reset Data.</td></tr>
   </table></div>
 </section>
 
@@ -353,7 +353,7 @@
   <h3 id="levels">Levels</h3>
   <p>Levels are <code>LevelData</code> assets in <code>Resources/Levels</code>, named <code>Level_1</code>, <code>Level_2</code>… The number is the play order. On the <code>LevelManager</code> in Main, set <strong>Total Levels</strong> (how many there are) and <strong>Repeat Level From</strong> (after the last level, play continues from this one).</p>
   <ol class="steps">
-    <li><strong>Open the editor</strong><em>Vayuputra → TidySpace → Level Editor → Level Editor</em>. It opens its own scene. Press <kbd>?</kbd> in its toolbar for the keys.</li>
+    <li><strong>Open the editor</strong><em>Tools → Vayuputra → TidySpace → Level Editor → Level Editor</em>. It opens its own scene. Press <kbd>?</kbd> in its toolbar for the keys.</li>
     <li><strong>Fill the library</strong><em>Library</em>: <em>+ New Room…</em> (a background picture) and <em>+ New Category</em>, then drop item pictures on the grid. Tap outlines are traced for you.</li>
     <li><strong>Create a level</strong><em>+ New Level</em>: pick a name and a room. Draw the room map once per room (floors, tables, rails) so pictures land on surfaces by themselves.</li>
     <li><strong>Place items</strong><em>Items</em> tab: drag pictures into the Scene view, or use the <em>Auto Fill</em> tab. Covering (which item lies on which) is worked out from the outlines.</li>
@@ -441,7 +441,7 @@
     <li><strong>Identification:</strong> Package Name / Bundle Identifier, for example <code>com.yourcompany.tidyspace</code>. You cannot change it after the first release.</li>
     <li><strong>Orientation:</strong> <em>Resolution and Presentation → Default Orientation</em> = <code>Portrait</code>.</li>
     <li><strong>Scene List:</strong> only <code>Scene/Main.unity</code>.</li>
-    <li>Run <em>Debug Game → Reset Data</em> in Play mode once, so your test saves don't hide first-time problems.</li>
+    <li>Run <em>Tools → Vayuputra → TidySpace → Debug Game → Reset Data</em> in Play mode once, so your test saves don't hide first-time problems.</li>
   </ul>
 
   <div class="tabs" data-tabs>
@@ -491,7 +491,7 @@
     <li><label><input type="checkbox" data-k="analytics"><span>Analytics provider connected (optional) and events show in its dashboard</span></label></li>
     <li><label><input type="checkbox" data-k="keystore"><span>Android keystore backed up with its passwords</span></label></li>
     <li><label><input type="checkbox" data-k="privacy"><span>Privacy policy is online and linked in the store listing</span></label></li>
-    <li><label><input type="checkbox" data-k="reset"><span>Debug Game → Reset Data run before the final test</span></label></li>
+    <li><label><input type="checkbox" data-k="reset"><span>Tools → Vayuputra → TidySpace → Debug Game → Reset Data run before the final test</span></label></li>
   </ul>
   <div class="progress"><span id="cl-count">0 / 14</span><span class="bar"><i id="cl-bar"></i></span><button class="linkbtn" id="cl-reset" type="button">Clear</button></div>
 </section>
